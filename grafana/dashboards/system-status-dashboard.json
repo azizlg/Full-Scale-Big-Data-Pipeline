@@ -1,0 +1,831 @@
+{
+    "dashboard": {
+        "title": "System Infrastructure Status",
+        "uid": "system-status-dashboard",
+        "tags": [
+            "system",
+            "statistics",
+            "infrastructure"
+        ],
+        "timezone": "browser",
+        "schemaVersion": 38,
+        "version": 1,
+        "refresh": "10s",
+        "time": {
+            "from": "now-1h",
+            "to": "now"
+        },
+        "panels": [
+            {
+                "id": 1,
+                "title": "📊 Total Records (Last Hour)",
+                "type": "stat",
+                "gridPos": {
+                    "h": 6,
+                    "w": 6,
+                    "x": 0,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(*) FROM \"truck_telemetry\" WHERE time > now() - 1h",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "blue"
+                                },
+                                {
+                                    "value": 1000,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 10000,
+                                    "color": "yellow"
+                                }
+                            ]
+                        },
+                        "unit": "short",
+                        "decimals": 0
+                    }
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "textMode": "value_and_name",
+                    "colorMode": "background",
+                    "graphMode": "area",
+                    "orientation": "auto"
+                }
+            },
+            {
+                "id": 2,
+                "title": "🚛 Active Trucks",
+                "type": "stat",
+                "gridPos": {
+                    "h": 6,
+                    "w": 6,
+                    "x": 6,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(DISTINCT(\"truck_id\")) FROM \"truck_telemetry\" WHERE time > now() - 15m",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 5,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 8,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "unit": "short",
+                        "decimals": 0
+                    }
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "textMode": "value_and_name",
+                    "colorMode": "background",
+                    "graphMode": "none",
+                    "orientation": "auto"
+                }
+            },
+            {
+                "id": 3,
+                "title": "⚡ Data Ingestion Rate (Records/Min)",
+                "type": "stat",
+                "gridPos": {
+                    "h": 6,
+                    "w": 6,
+                    "x": 12,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(*) FROM \"truck_telemetry\" WHERE time > now() - 1m",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 50,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 200,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "unit": "short",
+                        "decimals": 0
+                    }
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "textMode": "value_and_name",
+                    "colorMode": "background",
+                    "graphMode": "area",
+                    "orientation": "auto"
+                }
+            },
+            {
+                "id": 4,
+                "title": "🚨 Critical Alerts",
+                "type": "stat",
+                "gridPos": {
+                    "h": 6,
+                    "w": 6,
+                    "x": 18,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(*) FROM \"truck_telemetry\" WHERE time > now() - 15m AND \"failure_probability\" > 70",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 10,
+                                    "color": "orange"
+                                },
+                                {
+                                    "value": 50,
+                                    "color": "red"
+                                }
+                            ]
+                        },
+                        "unit": "short",
+                        "decimals": 0
+                    }
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "textMode": "value_and_name",
+                    "colorMode": "background",
+                    "graphMode": "none",
+                    "orientation": "auto"
+                }
+            },
+            {
+                "id": 5,
+                "title": "📈 Data Ingestion Over Time",
+                "type": "timeseries",
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 6
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(\"temperature\") FROM \"truck_telemetry\" WHERE $timeFilter GROUP BY time(30s) fill(0)",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series",
+                        "alias": "Records per 30s"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "custom": {
+                            "lineWidth": 2,
+                            "fillOpacity": 40,
+                            "gradientMode": "hue",
+                            "axisPlacement": "auto",
+                            "drawStyle": "bars",
+                            "barAlignment": 0
+                        },
+                        "unit": "short",
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "options": {
+                    "tooltip": {
+                        "mode": "single"
+                    },
+                    "legend": {
+                        "displayMode": "list",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "max",
+                            "sum"
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "title": "🌡️ Temperature Distribution (Bar Chart)",
+                "type": "barchart",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 14
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT MEAN(\"temperature\") FROM \"truck_telemetry\" WHERE time > now() - 15m GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "celsius",
+                        "decimals": 1,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 90,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 100,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "options": {
+                    "orientation": "horizontal",
+                    "xTickLabelRotation": 0,
+                    "xTickLabelSpacing": 100,
+                    "showValue": "always",
+                    "legend": {
+                        "displayMode": "hidden",
+                        "placement": "bottom",
+                        "calcs": []
+                    }
+                }
+            },
+            {
+                "id": 7,
+                "title": "⚙️ RPM Distribution (Bar Chart)",
+                "type": "barchart",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 14
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT MEAN(\"rpm\") FROM \"truck_telemetry\" WHERE time > now() - 15m GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "rotatpm",
+                        "decimals": 0,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 2500,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 3000,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "options": {
+                    "orientation": "horizontal",
+                    "xTickLabelRotation": 0,
+                    "xTickLabelSpacing": 100,
+                    "showValue": "always",
+                    "legend": {
+                        "displayMode": "hidden",
+                        "placement": "bottom",
+                        "calcs": []
+                    }
+                }
+            },
+            {
+                "id": 8,
+                "title": "📊 Records by Truck (Pie Chart)",
+                "type": "piechart",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 22
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(\"temperature\") FROM \"truck_telemetry\" WHERE time > now() - 1h GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "short",
+                        "decimals": 0
+                    }
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "pieType": "pie",
+                    "tooltip": {
+                        "mode": "single"
+                    },
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "right",
+                        "calcs": [
+                            "lastNotNull",
+                            "percent"
+                        ]
+                    },
+                    "displayLabels": [
+                        "percent"
+                    ]
+                }
+            },
+            {
+                "id": 9,
+                "title": "🎯 Failure Probability Distribution",
+                "type": "piechart",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 22
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT MEAN(\"failure_probability\") FROM \"truck_telemetry\" WHERE time > now() - 15m GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "percent",
+                        "decimals": 1
+                    },
+                    "overrides": []
+                },
+                "options": {
+                    "reduceOptions": {
+                        "values": false,
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "pieType": "donut",
+                    "tooltip": {
+                        "mode": "single"
+                    },
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "right",
+                        "calcs": [
+                            "lastNotNull"
+                        ]
+                    },
+                    "displayLabels": [
+                        "name",
+                        "percent"
+                    ]
+                }
+            },
+            {
+                "id": 10,
+                "title": "🔥 Temperature Heatmap (All Trucks)",
+                "type": "heatmap",
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 30
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT MEAN(\"temperature\") FROM \"truck_telemetry\" WHERE $timeFilter GROUP BY time(1m), \"truck_id\" fill(null)",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "time_series"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "hideFrom": {
+                                "tooltip": false,
+                                "viz": false,
+                                "legend": false
+                            },
+                            "scaleDistribution": {
+                                "type": "linear"
+                            }
+                        },
+                        "color": {
+                            "mode": "scheme",
+                            "scheme": "Spectral"
+                        },
+                        "unit": "celsius"
+                    }
+                },
+                "options": {
+                    "calculate": false,
+                    "cellGap": 2,
+                    "cellRadius": 0,
+                    "color": {
+                        "exponent": 0.5,
+                        "fill": "dark-orange",
+                        "mode": "scheme",
+                        "reverse": false,
+                        "scale": "exponential",
+                        "scheme": "RdYlGn",
+                        "steps": 128
+                    },
+                    "exemplars": {
+                        "color": "rgba(255,0,255,0.7)"
+                    },
+                    "filterValues": {
+                        "le": 1e-9
+                    },
+                    "legend": {
+                        "show": true
+                    },
+                    "rowsFrame": {
+                        "layout": "auto"
+                    },
+                    "tooltip": {
+                        "show": true,
+                        "yHistogram": false
+                    },
+                    "yAxis": {
+                        "axisPlacement": "left",
+                        "reverse": false
+                    }
+                }
+            },
+            {
+                "id": 11,
+                "title": "📉 Data Quality Metrics",
+                "type": "table",
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 38
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "datasource": {
+                            "type": "influxdb",
+                            "uid": "influxdb"
+                        },
+                        "query": "SELECT COUNT(\"temperature\") as \"Total Records\", MEAN(\"temperature\") as \"Avg Temp\", MEAN(\"rpm\") as \"Avg RPM\", MEAN(\"vibration\") as \"Avg Vibration\", MEAN(\"failure_probability\") as \"Avg Risk\" FROM \"truck_telemetry\" WHERE time > now() - 15m GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "table"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "align": "left",
+                            "displayMode": "auto"
+                        },
+                        "decimals": 2
+                    },
+                    "overrides": [
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Total Records"
+                            },
+                            "properties": [
+                                {
+                                    "id": "custom.width",
+                                    "value": 150
+                                },
+                                {
+                                    "id": "decimals",
+                                    "value": 0
+                                }
+                            ]
+                        },
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Avg Temp"
+                            },
+                            "properties": [
+                                {
+                                    "id": "unit",
+                                    "value": "celsius"
+                                },
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "color-background"
+                                },
+                                {
+                                    "id": "color",
+                                    "value": {
+                                        "mode": "thresholds"
+                                    }
+                                },
+                                {
+                                    "id": "thresholds",
+                                    "value": {
+                                        "mode": "absolute",
+                                        "steps": [
+                                            {
+                                                "value": null,
+                                                "color": "green"
+                                            },
+                                            {
+                                                "value": 90,
+                                                "color": "yellow"
+                                            },
+                                            {
+                                                "value": 100,
+                                                "color": "red"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Avg Risk"
+                            },
+                            "properties": [
+                                {
+                                    "id": "unit",
+                                    "value": "percent"
+                                },
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "gradient-gauge"
+                                },
+                                {
+                                    "id": "max",
+                                    "value": 100
+                                },
+                                {
+                                    "id": "min",
+                                    "value": 0
+                                },
+                                {
+                                    "id": "color",
+                                    "value": {
+                                        "mode": "thresholds"
+                                    }
+                                },
+                                {
+                                    "id": "thresholds",
+                                    "value": {
+                                        "mode": "absolute",
+                                        "steps": [
+                                            {
+                                                "value": null,
+                                                "color": "green"
+                                            },
+                                            {
+                                                "value": 50,
+                                                "color": "yellow"
+                                            },
+                                            {
+                                                "value": 70,
+                                                "color": "red"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "options": {
+                    "showHeader": true,
+                    "sortBy": [
+                        {
+                            "displayName": "Avg Risk",
+                            "desc": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "overwrite": true
+}

@@ -1,0 +1,349 @@
+{
+    "dashboard": {
+        "title": "Trucks Dashboard",
+        "uid": "trucksdashboard",
+        "tags": [
+            "trucks",
+            "analytics",
+            "overview"
+        ],
+        "timezone": "browser",
+        "schemaVersion": 38,
+        "version": 1,
+        "refresh": "5s",
+        "time": {
+            "from": "now-30m",
+            "to": "now"
+        },
+        "panels": [
+            {
+                "id": 1,
+                "title": "Total Trucks",
+                "type": "stat",
+                "gridPos": {
+                    "h": 5,
+                    "w": 6,
+                    "x": 0,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT COUNT(DISTINCT(\"truck_id\")) FROM \"truck_telemetry\" WHERE time > now() - 30m",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "blue"
+                                }
+                            ]
+                        },
+                        "unit": "short"
+                    }
+                },
+                "options": {
+                    "textMode": "value_and_name",
+                    "colorMode": "background"
+                }
+            },
+            {
+                "id": 2,
+                "title": "Total Records",
+                "type": "stat",
+                "gridPos": {
+                    "h": 5,
+                    "w": 6,
+                    "x": 6,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT COUNT(*) FROM \"truck_telemetry\" WHERE time > now() - 30m",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "unit": "short"
+                    }
+                },
+                "options": {
+                    "textMode": "value_and_name",
+                    "colorMode": "background"
+                }
+            },
+            {
+                "id": 3,
+                "title": "Average Engine Load",
+                "type": "stat",
+                "gridPos": {
+                    "h": 5,
+                    "w": 6,
+                    "x": 12,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT MEAN(\"engine_load\") FROM \"truck_telemetry\" WHERE time > now() - 30m",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 70,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 85,
+                                    "color": "red"
+                                }
+                            ]
+                        },
+                        "unit": "percent"
+                    }
+                },
+                "options": {
+                    "textMode": "value_and_name",
+                    "colorMode": "background"
+                }
+            },
+            {
+                "id": 4,
+                "title": "Average Fuel Level",
+                "type": "stat",
+                "gridPos": {
+                    "h": 5,
+                    "w": 6,
+                    "x": 18,
+                    "y": 0
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT MEAN(\"fuel_level\") FROM \"truck_telemetry\" WHERE time > now() - 30m",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "thresholds"
+                        },
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": null,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 30,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 50,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "unit": "percent",
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                "options": {
+                    "textMode": "value_and_name",
+                    "colorMode": "background"
+                }
+            },
+            {
+                "id": 5,
+                "title": "Temperature Trends",
+                "type": "timeseries",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 5
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT MEAN(\"temperature\") FROM \"truck_telemetry\" WHERE $timeFilter GROUP BY time(1m), \"truck_id\" fill(null)",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "celsius",
+                        "custom": {
+                            "lineWidth": 2,
+                            "fillOpacity": 10,
+                            "drawStyle": "line"
+                        }
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "title": "RPM Distribution",
+                "type": "timeseries",
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 5
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT MEAN(\"rpm\") FROM \"truck_telemetry\" WHERE $timeFilter GROUP BY time(1m), \"truck_id\" fill(null)",
+                        "rawQuery": true,
+                        "refId": "A"
+                    }
+                ],
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "rotatpm",
+                        "custom": {
+                            "lineWidth": 2,
+                            "fillOpacity": 10,
+                            "drawStyle": "line"
+                        }
+                    }
+                }
+            },
+            {
+                "id": 7,
+                "title": "Complete Fleet Overview",
+                "type": "table",
+                "gridPos": {
+                    "h": 10,
+                    "w": 24,
+                    "x": 0,
+                    "y": 13
+                },
+                "datasource": {
+                    "type": "influxdb",
+                    "uid": "influxdb"
+                },
+                "targets": [
+                    {
+                        "query": "SELECT LAST(\"temperature\") as \"Temp\", LAST(\"rpm\") as \"RPM\", LAST(\"vibration\") as \"Vibration\", LAST(\"fuel_level\") as \"Fuel\", LAST(\"failure_probability\") as \"Risk\" FROM \"truck_telemetry\" WHERE time > now() - 5m GROUP BY \"truck_id\"",
+                        "rawQuery": true,
+                        "refId": "A",
+                        "resultFormat": "table"
+                    }
+                ],
+                "fieldConfig": {
+                    "overrides": [
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Temp"
+                            },
+                            "properties": [
+                                {
+                                    "id": "unit",
+                                    "value": "celsius"
+                                },
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "color-background"
+                                }
+                            ]
+                        },
+                        {
+                            "matcher": {
+                                "id": "byName",
+                                "options": "Risk"
+                            },
+                            "properties": [
+                                {
+                                    "id": "unit",
+                                    "value": "percent"
+                                },
+                                {
+                                    "id": "custom.displayMode",
+                                    "value": "gradient-gauge"
+                                },
+                                {
+                                    "id": "max",
+                                    "value": 100
+                                },
+                                {
+                                    "id": "min",
+                                    "value": 0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "overwrite": true
+}
