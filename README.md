@@ -118,7 +118,7 @@ Airflow (DAG Orchestration)
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/azizlg/Full-Scale-Big-Data-Pipeline
 cd "Full-Scale Big Data Pipeline"
 ```
 
@@ -696,10 +696,6 @@ Contributions are welcome! Please follow these steps:
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ---
 
